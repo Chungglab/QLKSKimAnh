@@ -6,6 +6,7 @@ public class DataProvider
 {
     private static string connStr =
         ConfigurationManager.ConnectionStrings["QLKS"].ConnectionString;
+    public static SqlConnection GetConnection() => new SqlConnection(connStr);
 
     // SELECT, trả về bảng
     public static DataTable ExecuteQuery(string sql, params SqlParameter[] ps)
