@@ -84,16 +84,16 @@
     <Compile Include="Forms\KhachHang\frmNhanPhong.Designer.cs">
       <DependentUpon>frmNhanPhong.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\frmSuDungDichVu.cs">
+    <Compile Include="Forms\DichVu\frmSuDungDichVu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\frmSuDungDichVu.Designer.cs">
+    <Compile Include="Forms\DichVu\frmSuDungDichVu.Designer.cs">
       <DependentUpon>frmSuDungDichVu.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\frmTraPhong.cs">
+    <Compile Include="Forms\DichVu\frmTraPhong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\frmTraPhong.Designer.cs">
+    <Compile Include="Forms\DichVu\frmTraPhong.Designer.cs">
       <DependentUpon>frmTraPhong.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Phong\frmLoaiPhong.cs">
@@ -112,8 +112,14 @@
     <Compile Include="Helpers\PhienDangNhap.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\frmDangKy.resx">
+      <DependentUpon>frmDangKy.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmDangNhap.resx">
       <DependentUpon>frmDangNhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\KhachHang\frmDatPhong.resx">
       <DependentUpon>frmDatPhong.cs</DependentUpon>
@@ -124,10 +130,10 @@
     <EmbeddedResource Include="Forms\KhachHang\frmNhanPhong.resx">
       <DependentUpon>frmNhanPhong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\frmSuDungDichVu.resx">
+    <EmbeddedResource Include="Forms\DichVu\frmSuDungDichVu.resx">
       <DependentUpon>frmSuDungDichVu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\frmTraPhong.resx">
+    <EmbeddedResource Include="Forms\DichVu\frmTraPhong.resx">
       <DependentUpon>frmTraPhong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Phong\frmLoaiPhong.resx">
@@ -158,8 +164,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Forms\DichVu\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

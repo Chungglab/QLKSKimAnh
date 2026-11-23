@@ -114,6 +114,7 @@
             this.btnThoat.TabIndex = 7;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click_1);
             // 
             // label4
             // 
@@ -134,6 +135,7 @@
             this.linkDangKy.TabIndex = 9;
             this.linkDangKy.TabStop = true;
             this.linkDangKy.Text = "Đăng kí";
+            this.linkDangKy.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkDangKy_LinkClicked_1);
             // 
             // lblLoi
             // 
