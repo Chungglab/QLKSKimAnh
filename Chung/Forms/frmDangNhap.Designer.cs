@@ -134,6 +134,7 @@
             this.linkDangKy.TabIndex = 9;
             this.linkDangKy.TabStop = true;
             this.linkDangKy.Text = "Đăng kí";
+            this.linkDangKy.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkDangKy_LinkClicked_1);
             // 
             // lblLoi
             // 

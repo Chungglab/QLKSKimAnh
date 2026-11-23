@@ -68,5 +68,10 @@ namespace Chung.Forms
         {
 
         }
+
+        private void linkDangKy_LinkClicked_1(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            new frmDangKy().ShowDialog();
+        }
     }
 }
