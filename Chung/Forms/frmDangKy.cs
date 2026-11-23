@@ -7,7 +7,6 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -71,7 +70,7 @@ namespace Chung.Forms
 
             DataProvider.ExecuteNonQuery(
                 "insert into nguoidung (TenDangNhap, MatKhau, HoTen, Quyen, GioiTinh ) " +
-                "values (@u, @p, @h, 'NhanVien', @g, @e)",
+                "values (@u, @p, @h, 'NhanVien', @g)",
                 new SqlParameter("@u", txtTenDangNhap.Text.Trim()),
                 new SqlParameter("@p", MatKhauHelper.Hash(txtMatKhau.Text)),
                 new SqlParameter("@h", txtHoTen.Text.Trim()),

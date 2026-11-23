@@ -73,5 +73,10 @@ namespace Chung.Forms
         {
             new frmDangKy().ShowDialog();
         }
+
+        private void btnThoat_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
