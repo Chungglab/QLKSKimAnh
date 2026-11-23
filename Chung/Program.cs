@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using Chung.Forms;
+using Chung.Forms.Phong;
 
 namespace Chung
 {
@@ -11,7 +12,7 @@ namespace Chung
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmDangNhap());
+            Application.Run(new frmPhong());
         }
     }
 }

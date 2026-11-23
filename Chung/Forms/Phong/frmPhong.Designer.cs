@@ -28,11 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblPhuDe = new System.Windows.Forms.Label();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.groupThongTin = new System.Windows.Forms.GroupBox();
+            this.cboTinhTrang = new System.Windows.Forms.ComboBox();
+            this.cboLoaiPhong = new System.Windows.Forms.ComboBox();
+            this.nudTang = new System.Windows.Forms.NumericUpDown();
             this.txtTenPhong = new System.Windows.Forms.TextBox();
             this.txtMaPhong = new System.Windows.Forms.TextBox();
             this.lblTinhTrang = new System.Windows.Forms.Label();
@@ -40,9 +43,6 @@
             this.lblLoaiPhong = new System.Windows.Forms.Label();
             this.lblTenPhong = new System.Windows.Forms.Label();
             this.lblMaPhong = new System.Windows.Forms.Label();
-            this.nudTang = new System.Windows.Forms.NumericUpDown();
-            this.cboLoaiPhong = new System.Windows.Forms.ComboBox();
-            this.cboTinhTrang = new System.Windows.Forms.ComboBox();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -50,12 +50,12 @@
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
             this.groupLoaiPhong = new System.Windows.Forms.GroupBox();
-            this.lblGia = new System.Windows.Forms.Label();
-            this.lblSucChua = new System.Windows.Forms.Label();
-            this.lblGhiChu = new System.Windows.Forms.Label();
-            this.txtSucChua = new System.Windows.Forms.TextBox();
-            this.txtGhiChu = new System.Windows.Forms.TextBox();
             this.txtGia = new System.Windows.Forms.TextBox();
+            this.txtGhiChu = new System.Windows.Forms.TextBox();
+            this.txtSucChua = new System.Windows.Forms.TextBox();
+            this.lblGhiChu = new System.Windows.Forms.Label();
+            this.lblSucChua = new System.Windows.Forms.Label();
+            this.lblGia = new System.Windows.Forms.Label();
             this.lblDanhSach = new System.Windows.Forms.Label();
             this.dgvPhong = new System.Windows.Forms.DataGridView();
             this.pnlHeader.SuspendLayout();
@@ -120,7 +120,48 @@
             this.groupThongTin.TabIndex = 3;
             this.groupThongTin.TabStop = false;
             this.groupThongTin.Text = "Thông tin phòng";
-            this.groupThongTin.Enter += new System.EventHandler(this.groupThongTin_Enter);
+            // 
+            // cboTinhTrang
+            // 
+            this.cboTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTinhTrang.FormattingEnabled = true;
+            this.cboTinhTrang.Location = new System.Drawing.Point(130, 192);
+            this.cboTinhTrang.Name = "cboTinhTrang";
+            this.cboTinhTrang.Size = new System.Drawing.Size(340, 36);
+            this.cboTinhTrang.TabIndex = 12;
+            // 
+            // cboLoaiPhong
+            // 
+            this.cboLoaiPhong.FormattingEnabled = true;
+            this.cboLoaiPhong.Location = new System.Drawing.Point(130, 112);
+            this.cboLoaiPhong.Name = "cboLoaiPhong";
+            this.cboLoaiPhong.Size = new System.Drawing.Size(340, 36);
+            this.cboLoaiPhong.TabIndex = 11;
+            this.cboLoaiPhong.SelectedIndexChanged += new System.EventHandler(this.cboLoaiPhong_SelectedIndexChanged);
+            this.cboLoaiPhong.Enter += new System.EventHandler(this.cboLoaiPhong_Enter);
+            // 
+            // nudTang
+            // 
+            this.nudTang.Location = new System.Drawing.Point(130, 155);
+            this.nudTang.Maximum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.nudTang.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudTang.Name = "nudTang";
+            this.nudTang.Size = new System.Drawing.Size(340, 34);
+            this.nudTang.TabIndex = 10;
+            this.nudTang.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudTang.ValueChanged += new System.EventHandler(this.nudTang_ValueChanged);
             // 
             // txtTenPhong
             // 
@@ -182,49 +223,6 @@
             this.lblMaPhong.Size = new System.Drawing.Size(107, 28);
             this.lblMaPhong.TabIndex = 0;
             this.lblMaPhong.Text = "Mã phòng:";
-            this.lblMaPhong.Click += new System.EventHandler(this.label1_Click);
-            // 
-            // nudTang
-            // 
-            this.nudTang.Location = new System.Drawing.Point(130, 155);
-            this.nudTang.Maximum = new decimal(new int[] {
-            50,
-            0,
-            0,
-            0});
-            this.nudTang.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.nudTang.Name = "nudTang";
-            this.nudTang.Size = new System.Drawing.Size(340, 34);
-            this.nudTang.TabIndex = 10;
-            this.nudTang.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.nudTang.ValueChanged += new System.EventHandler(this.nudTang_ValueChanged);
-            // 
-            // cboLoaiPhong
-            // 
-            this.cboLoaiPhong.FormattingEnabled = true;
-            this.cboLoaiPhong.Location = new System.Drawing.Point(130, 112);
-            this.cboLoaiPhong.Name = "cboLoaiPhong";
-            this.cboLoaiPhong.Size = new System.Drawing.Size(340, 36);
-            this.cboLoaiPhong.TabIndex = 11;
-            this.cboLoaiPhong.SelectedIndexChanged += new System.EventHandler(this.cboLoaiPhong_SelectedIndexChanged);
-            this.cboLoaiPhong.Enter += new System.EventHandler(this.cboLoaiPhong_Enter);
-            // 
-            // cboTinhTrang
-            // 
-            this.cboTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboTinhTrang.FormattingEnabled = true;
-            this.cboTinhTrang.Location = new System.Drawing.Point(130, 192);
-            this.cboTinhTrang.Name = "cboTinhTrang";
-            this.cboTinhTrang.Size = new System.Drawing.Size(340, 36);
-            this.cboTinhTrang.TabIndex = 12;
             // 
             // btnThem
             // 
@@ -279,7 +277,6 @@
             this.btnLamMoi.TabIndex = 8;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
-            this.btnLamMoi.Click += new System.EventHandler(this.button4_Click);
             // 
             // btnTimKiem
             // 
@@ -321,43 +318,14 @@
             this.groupLoaiPhong.TabStop = false;
             this.groupLoaiPhong.Text = "Thông tin loại phòng (tự động)";
             // 
-            // lblGia
+            // txtGia
             // 
-            this.lblGia.AutoSize = true;
-            this.lblGia.Location = new System.Drawing.Point(6, 38);
-            this.lblGia.Name = "lblGia";
-            this.lblGia.Size = new System.Drawing.Size(165, 28);
-            this.lblGia.TabIndex = 0;
-            this.lblGia.Text = " Giá phòng/đêm :";
-            this.lblGia.Click += new System.EventHandler(this.lblGia_Click);
-            // 
-            // lblSucChua
-            // 
-            this.lblSucChua.AutoSize = true;
-            this.lblSucChua.Location = new System.Drawing.Point(15, 81);
-            this.lblSucChua.Name = "lblSucChua";
-            this.lblSucChua.Size = new System.Drawing.Size(151, 28);
-            this.lblSucChua.TabIndex = 1;
-            this.lblSucChua.Text = "Sức chứa tối đa:";
-            // 
-            // lblGhiChu
-            // 
-            this.lblGhiChu.AutoSize = true;
-            this.lblGhiChu.Location = new System.Drawing.Point(15, 121);
-            this.lblGhiChu.Name = "lblGhiChu";
-            this.lblGhiChu.Size = new System.Drawing.Size(82, 28);
-            this.lblGhiChu.TabIndex = 2;
-            this.lblGhiChu.Text = "Ghi chú:";
-            this.lblGhiChu.Click += new System.EventHandler(this.lblGhiChu_Click);
-            // 
-            // txtSucChua
-            // 
-            this.txtSucChua.BackColor = System.Drawing.Color.White;
-            this.txtSucChua.Location = new System.Drawing.Point(172, 81);
-            this.txtSucChua.Name = "txtSucChua";
-            this.txtSucChua.ReadOnly = true;
-            this.txtSucChua.Size = new System.Drawing.Size(200, 34);
-            this.txtSucChua.TabIndex = 3;
+            this.txtGia.BackColor = System.Drawing.Color.White;
+            this.txtGia.Location = new System.Drawing.Point(172, 35);
+            this.txtGia.Name = "txtGia";
+            this.txtGia.ReadOnly = true;
+            this.txtGia.Size = new System.Drawing.Size(200, 34);
+            this.txtGia.TabIndex = 5;
             // 
             // txtGhiChu
             // 
@@ -370,14 +338,41 @@
             this.txtGhiChu.TabIndex = 4;
             this.txtGhiChu.TextChanged += new System.EventHandler(this.txtGhiChu_TextChanged);
             // 
-            // txtGia
+            // txtSucChua
             // 
-            this.txtGia.BackColor = System.Drawing.Color.White;
-            this.txtGia.Location = new System.Drawing.Point(172, 35);
-            this.txtGia.Name = "txtGia";
-            this.txtGia.ReadOnly = true;
-            this.txtGia.Size = new System.Drawing.Size(200, 34);
-            this.txtGia.TabIndex = 5;
+            this.txtSucChua.BackColor = System.Drawing.Color.White;
+            this.txtSucChua.Location = new System.Drawing.Point(172, 81);
+            this.txtSucChua.Name = "txtSucChua";
+            this.txtSucChua.ReadOnly = true;
+            this.txtSucChua.Size = new System.Drawing.Size(200, 34);
+            this.txtSucChua.TabIndex = 3;
+            // 
+            // lblGhiChu
+            // 
+            this.lblGhiChu.AutoSize = true;
+            this.lblGhiChu.Location = new System.Drawing.Point(15, 121);
+            this.lblGhiChu.Name = "lblGhiChu";
+            this.lblGhiChu.Size = new System.Drawing.Size(82, 28);
+            this.lblGhiChu.TabIndex = 2;
+            this.lblGhiChu.Text = "Ghi chú:";
+            // 
+            // lblSucChua
+            // 
+            this.lblSucChua.AutoSize = true;
+            this.lblSucChua.Location = new System.Drawing.Point(15, 81);
+            this.lblSucChua.Name = "lblSucChua";
+            this.lblSucChua.Size = new System.Drawing.Size(151, 28);
+            this.lblSucChua.TabIndex = 1;
+            this.lblSucChua.Text = "Sức chứa tối đa:";
+            // 
+            // lblGia
+            // 
+            this.lblGia.AutoSize = true;
+            this.lblGia.Location = new System.Drawing.Point(6, 38);
+            this.lblGia.Name = "lblGia";
+            this.lblGia.Size = new System.Drawing.Size(165, 28);
+            this.lblGia.TabIndex = 0;
+            this.lblGia.Text = " Giá phòng/đêm :";
             // 
             // lblDanhSach
             // 
@@ -399,14 +394,14 @@
             this.dgvPhong.BackgroundColor = System.Drawing.Color.White;
             this.dgvPhong.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvPhong.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(225)))), ((int)(((byte)(245)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(55)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvPhong.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(225)))), ((int)(((byte)(245)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(55)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvPhong.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvPhong.ColumnHeadersHeight = 35;
             this.dgvPhong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvPhong.EnableHeadersVisualStyles = false;
@@ -420,6 +415,7 @@
             this.dgvPhong.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPhong.Size = new System.Drawing.Size(1078, 218);
             this.dgvPhong.TabIndex = 14;
+            this.dgvPhong.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPhong_CellClick);
             this.dgvPhong.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // frmPhong
