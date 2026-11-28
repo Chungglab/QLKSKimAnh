@@ -129,6 +129,26 @@ namespace Chung.Forms.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void LamMoi()
+        {
+            txtMaPhong.Clear();
+            txtTenPhong.Clear();
+            txtGhiChu.Clear();
+
+            if (cboLoaiPhong.Items.Count > 0) cboLoaiPhong.SelectedIndex = 0;
+            if (cboTinhTrang.Items.Count > 0) cboTinhTrang.SelectedIndex = 0;
+            nudTang.Value = nudTang.Minimum;
+
+            txtMaPhong.Enabled = true;      // mở khóa để nhập mã phòng mới
+            dgvPhong.ClearSelection();      // bỏ tô xanh dòng đang chọn
+            txtMaPhong.Focus();
+        }
+        private string LayTuKhoa()
+        {
+            string tk = txtTimKiem.Text.Trim();
+            if (tk == GoiYTimKiem) return "";   // đang là chữ gợi ý thì coi như trống
+            return tk;
+        }
         private void HienThongTinLoaiPhong()
         {
             DataRowView dong = cboLoaiPhong.SelectedItem as DataRowView;
@@ -153,19 +173,95 @@ namespace Chung.Forms.Phong
 
             HienThongTinLoaiPhong();
             LoadPhong();
-        }
-        private void nudTang_ValueChanged(object sender, EventArgs e)
-        {
-
+            LamMoi();
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
+            // 0. Đang chọn một dòng thì không thêm (tránh nhầm với sửa)
+            if (!txtMaPhong.Enabled)
+            {
+                MessageBox.Show("Bấm Làm mới trước khi thêm phòng mới.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-        }
+            // 1. Kiểm tra dữ liệu nhập
+            if (string.IsNullOrWhiteSpace(txtMaPhong.Text))
+            {
+                MessageBox.Show("Nhập mã phòng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMaPhong.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtTenPhong.Text))
+            {
+                MessageBox.Show("Nhập tên phòng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTenPhong.Focus();
+                return;
+            }
+            if (cboLoaiPhong.SelectedValue == null)
+            {
+                MessageBox.Show("Chọn loại phòng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboLoaiPhong.Focus();
+                return;
+            }
+            if (cboTinhTrang.SelectedValue == null)
+            {
+                MessageBox.Show("Chọn tình trạng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboTinhTrang.Focus();
+                return;
+            }
 
-        private void txtTimKiem_TextChanged(object sender, EventArgs e)
-        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
 
+                    // 2. Kiểm tra trùng mã phòng
+                    SqlCommand cmdKiemTra = new SqlCommand(
+                        "SELECT COUNT(*) FROM PHONG WHERE MaPhong = @ma", conn);
+                    cmdKiemTra.Parameters.AddWithValue("@ma", txtMaPhong.Text.Trim());
+
+                    if ((int)cmdKiemTra.ExecuteScalar() > 0)
+                    {
+                        MessageBox.Show("Mã phòng đã tồn tại.", "Thông báo",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtMaPhong.Focus();
+                        return;
+                    }
+
+                    // 3. Thêm vào SQL
+                    string sql = @"INSERT INTO PHONG
+                           (MaPhong, TenPhong, MaLoaiPhong, Tang, TinhTrang, GhiChu)
+                           VALUES (@ma, @ten, @loai, @tang, @tt, @gc)";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@ma", txtMaPhong.Text.Trim());
+                    cmd.Parameters.AddWithValue("@ten", txtTenPhong.Text.Trim());
+                    cmd.Parameters.AddWithValue("@loai", cboLoaiPhong.SelectedValue.ToString());
+                    cmd.Parameters.AddWithValue("@tang", (int)nudTang.Value);
+                    cmd.Parameters.AddWithValue("@tt", cboTinhTrang.SelectedValue.ToString());
+                    cmd.Parameters.AddWithValue("@gc",
+                        string.IsNullOrWhiteSpace(txtGhiChu.Text)
+                            ? (object)DBNull.Value
+                            : txtGhiChu.Text.Trim());
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Thêm phòng thành công.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadPhong();   // tải lại bảng
+                LamMoi();      // xóa trắng ô nhập
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi thêm phòng: " + ex.Message, "Thông báo lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void txtTimKiem_Leave(object sender, EventArgs e)
@@ -186,20 +282,6 @@ namespace Chung.Forms.Phong
                 txtTimKiem.Text = "";
                 txtTimKiem.ForeColor = Color.Black;
             }
-        }
-        private void txtGhiChu_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void cboLoaiPhong_Enter(object sender, EventArgs e)
-        {
-
         }
 
         private void cboLoaiPhong_SelectedIndexChanged(object sender, EventArgs e)
@@ -238,6 +320,172 @@ namespace Chung.Forms.Phong
                 : row.Cells["GhiChu"].Value.ToString();
 
             txtMaPhong.Enabled = false;   // khóa mã phòng (khóa chính) khi đang xem hoặc sửa
+        }
+
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+            txtTimKiem.Text = GoiYTimKiem;       // đặt lại chữ gợi ý
+            txtTimKiem.ForeColor = Color.Gray;
+            LoadPhong();
+            LamMoi();
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            // 1. Phải chọn một phòng trong bảng trước (lúc đó ô Mã phòng bị khóa)
+            if (txtMaPhong.Enabled)
+            {
+                MessageBox.Show("Chọn phòng cần sửa trong bảng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Kiểm tra dữ liệu nhập
+            if (string.IsNullOrWhiteSpace(txtTenPhong.Text))
+            {
+                MessageBox.Show("Nhập tên phòng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTenPhong.Focus();
+                return;
+            }
+            if (cboLoaiPhong.SelectedValue == null)
+            {
+                MessageBox.Show("Chọn loại phòng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboLoaiPhong.Focus();
+                return;
+            }
+            if (cboTinhTrang.SelectedValue == null)
+            {
+                MessageBox.Show("Chọn tình trạng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboTinhTrang.Focus();
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+
+                    string sql = @"UPDATE PHONG
+                           SET TenPhong    = @ten,
+                               MaLoaiPhong = @loai,
+                               Tang        = @tang,
+                               TinhTrang   = @tt,
+                               GhiChu      = @gc
+                           WHERE MaPhong = @ma";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@ma", txtMaPhong.Text.Trim());
+                    cmd.Parameters.AddWithValue("@ten", txtTenPhong.Text.Trim());
+                    cmd.Parameters.AddWithValue("@loai", cboLoaiPhong.SelectedValue.ToString());
+                    cmd.Parameters.AddWithValue("@tang", (int)nudTang.Value);
+                    cmd.Parameters.AddWithValue("@tt", cboTinhTrang.SelectedValue.ToString());
+                    cmd.Parameters.AddWithValue("@gc",
+                        string.IsNullOrWhiteSpace(txtGhiChu.Text)
+                            ? (object)DBNull.Value
+                            : txtGhiChu.Text.Trim());
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Cập nhật phòng thành công.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadPhong();
+                LamMoi();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi cập nhật phòng: " + ex.Message, "Thông báo lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            // 1. Phải chọn một phòng trong bảng trước
+            if (txtMaPhong.Enabled)
+            {
+                MessageBox.Show("Chọn phòng cần xóa trong bảng.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. Không cho xóa phòng đang có khách hoặc đã được đặt
+            string tinhTrang = cboTinhTrang.SelectedValue.ToString();
+            if (tinhTrang == "DangO" || tinhTrang == "DaDat")
+            {
+                MessageBox.Show("Không thể xóa phòng đang có khách hoặc đã được đặt.",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 3. Hỏi xác nhận
+            DialogResult kq = MessageBox.Show(
+                "Bạn có chắc muốn xóa phòng " + txtMaPhong.Text + "?",
+                "Xác nhận xóa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (kq != DialogResult.Yes) return;
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand(
+                        "DELETE FROM PHONG WHERE MaPhong = @ma", conn);
+                    cmd.Parameters.AddWithValue("@ma", txtMaPhong.Text.Trim());
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Xóa phòng thành công.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadPhong();
+                LamMoi();
+            }
+            catch (SqlException ex)
+            {
+                // 547 = vi phạm khóa ngoại: phòng đã có phiếu đặt hoặc phiếu nhận
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show(
+                        "Không thể xóa: phòng này đã có phiếu đặt hoặc phiếu nhận phòng.",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Lỗi xóa phòng: " + ex.Message, "Thông báo lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            string tuKhoa = LayTuKhoa();
+            LoadPhong(tuKhoa);
+
+            if (dgvPhong.Rows.Count == 0)
+            {
+                MessageBox.Show("Không tìm thấy phòng nào phù hợp.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                dgvPhong.ClearSelection();   // bỏ tô xanh dòng đầu tiên
+            }
+        }
+
+        private void txtTimKiem_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;   // chặn tiếng "ding" của Windows
+                btnTimKiem.PerformClick();   // giống như bấm nút Tìm kiếm
+            }
         }
     }
 }

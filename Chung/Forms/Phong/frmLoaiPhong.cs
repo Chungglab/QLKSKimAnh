@@ -66,36 +66,6 @@ namespace Chung.Properties
             }
         }
 
-        private void pnlHeader_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox2_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblMaLoai_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox5_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void button2_Click(object sender, EventArgs e)
         {
             // 1. Kiểm tra dữ liệu nhập
@@ -256,11 +226,6 @@ namespace Chung.Properties
             }
         }
 
-        private void dgvLoaiPhong_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
         private void dgvLoaiPhong_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
@@ -277,16 +242,6 @@ namespace Chung.Properties
                 : row.Cells["MoTa"].Value.ToString();
 
             txtMaLoai.Enabled = false;   // khóa mã khi đang xem/sửa
-        }
-
-        private void txtMaLoai_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtMoTa_Click(object sender, EventArgs e)
-        {
-
         }
         private void LamMoi()
         {
@@ -362,11 +317,6 @@ namespace Chung.Properties
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
             LoadLoaiPhong(txtTimKiem.Text.Trim());
-        }
-
-        private void lblDonGia_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
