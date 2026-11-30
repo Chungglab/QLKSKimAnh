@@ -162,7 +162,7 @@
             this.Controls.Add(this.txtTenDangNhap);
             this.Controls.Add(this.label1);
             this.Name = "frmDangNhap";
-            this.Text = "frmDangNhap";
+            this.Text = "Đăng Nhập";
             this.ResumeLayout(false);
             this.PerformLayout();
 
