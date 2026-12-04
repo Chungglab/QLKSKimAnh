@@ -68,59 +68,41 @@ namespace Chung.Properties
 
         private void button2_Click(object sender, EventArgs e)
         {
-            // 1. Kiểm tra dữ liệu nhập
-            if (string.IsNullOrWhiteSpace(txtMaLoai.Text))
+            // 1. Phải chọn một dòng trước (lúc đó ô Mã bị khóa)
+            if (txtMaLoai.Enabled)
             {
-                MessageBox.Show("Nhập mã loại phòng.", "Thông báo",
+                MessageBox.Show("Chọn loại phòng cần sửa trong bảng.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMaLoai.Focus();
                 return;
             }
+            // 2. Kiểm tra dữ liệu nhập
             if (string.IsNullOrWhiteSpace(txtTenLoai.Text))
             {
                 MessageBox.Show("Nhập tên loại phòng.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTenLoai.Focus();
                 return;
             }
             if (!decimal.TryParse(txtDonGia.Text, out decimal donGia) || donGia < 0)
             {
                 MessageBox.Show("Giá phòng phải là số và không âm.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtDonGia.Focus();
                 return;
             }
             if (!int.TryParse(txtSoNguoi.Text, out int soNguoi) || soNguoi <= 0)
             {
                 MessageBox.Show("Số người tối đa phải là số nguyên lớn hơn 0.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtSoNguoi.Focus();
                 return;
             }
-
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
                     conn.Open();
-
-                    // 2. Kiểm tra trùng mã
-                    SqlCommand cmdKiemTra = new SqlCommand(
-                        "SELECT COUNT(*) FROM LOAI_PHONG WHERE MaLoaiPhong = @ma", conn);
-                    cmdKiemTra.Parameters.AddWithValue("@ma", txtMaLoai.Text.Trim());
-
-                    if ((int)cmdKiemTra.ExecuteScalar() > 0)
-                    {
-                        MessageBox.Show("Mã loại phòng đã tồn tại.", "Thông báo",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtMaLoai.Focus();
-                        return;
-                    }
-
-                    // 3. Thêm vào SQL
-                    string sql = @"INSERT INTO LOAI_PHONG
-                           (MaLoaiPhong, TenLoaiPhong, DonGia, SoNguoiToiDa, MoTa)
-                           VALUES (@ma, @ten, @gia, @sn, @mt)";
+                    string sql = @"UPDATE LOAI_PHONG
+                           SET TenLoaiPhong = @ten, DonGia = @gia,
+                               SoNguoiToiDa = @sn, MoTa = @mt
+                           WHERE MaLoaiPhong = @ma";
                     SqlCommand cmd = new SqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("@ma", txtMaLoai.Text.Trim());
                     cmd.Parameters.AddWithValue("@ten", txtTenLoai.Text.Trim());
@@ -128,20 +110,17 @@ namespace Chung.Properties
                     cmd.Parameters.AddWithValue("@sn", soNguoi);
                     cmd.Parameters.AddWithValue("@mt",
                         string.IsNullOrWhiteSpace(txtMoTa.Text)
-                            ? (object)DBNull.Value
-                            : txtMoTa.Text.Trim());
+                            ? (object)DBNull.Value : txtMoTa.Text.Trim());
                     cmd.ExecuteNonQuery();
                 }
-
-                MessageBox.Show("Thêm loại phòng thành công.", "Thông báo",
+                MessageBox.Show("Cập nhật thành công.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                LoadLoaiPhong();   // tải lại bảng
-                LamMoi();          // xóa trắng ô nhập
+                LoadLoaiPhong();
+                LamMoi();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thêm loại phòng: " + ex.Message, "Thông báo lỗi",
+                MessageBox.Show("Lỗi cập nhật: " + ex.Message, "Thông báo lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
