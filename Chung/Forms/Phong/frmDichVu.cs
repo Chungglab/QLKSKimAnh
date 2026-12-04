@@ -1,12 +1,6 @@
-<<<<<<< HEAD
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-=======
-﻿using System;// chứa string, int, decimal, DateTime
-using System.Collections.Generic;// để nhập (import) namespace chứa các cấu trúc dữ liệu tập hợp dạng generic ví dụ như List<T>, Dictionary<TKey, TValue>
-using System.ComponentModel;//thư viện hỗ trợ thiết kế điều khiển (control/component) và xử lý sự kiện trên WinForms.
->>>>>>> 28f8cfed81878fd4f2cae795dcabe1c739ef987a
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -14,23 +8,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-<<<<<<< HEAD
 using System.Windows.Forms;
-
-namespace Chung.Forms.Phong
-{
-    public partial class frmDichVu : Form
-    {
-        private string connectionString =
-        ConfigurationManager.ConnectionStrings["QLKS"].ConnectionString;
-        private const string GoiYTimKiem = "⌕ Nhập mã hoặc tên dịch vụ...";
-        public frmDichVu()
-        {
-            InitializeComponent();
-        }
-=======
-using System.Windows.Forms;//Thư viện cốt lõi tạo giao diện WinForms (Form, Button, TextBox, ComboBox, DataGridView, MessageBox
-
 namespace Chung.Forms.Phong
 {
     public partial class frmDichVu : Form//các lớp/form khác trong cùng dự án (hoặc dự án tham chiếu tới) đều có thể tạo và mở frmDichVu
@@ -44,7 +22,6 @@ namespace Chung.Forms.Phong
             InitializeComponent();
         }
         //chạy đầu tiên khi mở Form. Lệnh InitializeComponent() (bên file .Designer.cs) dựng toàn bộ giao diện và gắn các sự kiện trước khi form hiện ra
->>>>>>> 28f8cfed81878fd4f2cae795dcabe1c739ef987a
         private void LoadDichVu(string tuKhoa = "")
         {
             try
@@ -174,12 +151,8 @@ namespace Chung.Forms.Phong
                 txtTimKiem.ForeColor = Color.Black;
             }
         }
-
-<<<<<<< HEAD
-        private void btnThem_Click(object sender, EventArgs e)
-=======
         private void btnThem_Click(object sender, EventArgs e)// Kiểm tra trùng mã
->>>>>>> 28f8cfed81878fd4f2cae795dcabe1c739ef987a
+
         {
             // 0. Đang chọn một dòng thì không thêm (tránh nhầm với sửa)
             if (!txtMaDV.Enabled)

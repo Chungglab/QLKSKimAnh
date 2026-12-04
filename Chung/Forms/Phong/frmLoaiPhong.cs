@@ -31,10 +31,10 @@ namespace Chung.Properties
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = new SqlConnection(connectionString))//Hàm tải dữ liệu và kết nối SQL
                 {
                     string sql = @"
-                SELECT MaLoaiPhong,
+                SELECT MaLoaiPhong,//Truy vấn dữ liệu
                        TenLoaiPhong,
                        DonGia,
                        SoNguoiToiDa,
@@ -44,13 +44,13 @@ namespace Chung.Properties
                 ORDER BY MaLoaiPhong";
 
                     SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-                    da.SelectCommand.Parameters.AddWithValue("@tk", "%" + tuKhoa + "%");
+                    da.SelectCommand.Parameters.AddWithValue("@tk", "%" + tuKhoa + "%");//Truyền từ khóa tìm kiếm
 
                     DataTable dt = new DataTable();
-                    da.Fill(dt);
+                    da.Fill(dt);//Đưa dữ liệu lên giao diện
 
                     dgvLoaiPhong.DataSource = dt;
-
+                    //Định dạng bảng hiển thị
                     dgvLoaiPhong.Columns["MaLoaiPhong"].HeaderText = "Mã loại";
                     dgvLoaiPhong.Columns["TenLoaiPhong"].HeaderText = "Tên loại phòng";
                     dgvLoaiPhong.Columns["DonGia"].HeaderText = "Đơn giá / đêm";
@@ -59,14 +59,15 @@ namespace Chung.Properties
                     dgvLoaiPhong.Columns["DonGia"].DefaultCellStyle.Format = "N0";
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex)//xử lý lỗi 
             {
                 MessageBox.Show("Lỗi tải dữ liệu loại phòng: " + ex.Message,
                     "Thông báo lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e)// sửa phải chọn một dòng trước. Sau khi kiểm tra dữ liệu,
+                                                              //cập nhật dòng có mã đó trong SQL. Mã chỉ dùng để tìm đúng dòng, không được thay đổi.
         {
             // 1. Phải chọn một dòng trước (lúc đó ô Mã bị khóa)
             if (txtMaLoai.Enabled)
@@ -125,7 +126,8 @@ namespace Chung.Properties
             }
         }
 
-        private void btnThem_Click(object sender, EventArgs e)
+        private void btnThem_Click(object sender, EventArgs e)// kiểm tra dữ liệu nhập, kiểm tra mã có trùng không, nếu ổn thì thêm vào SQL,
+                                                              //sau đó tải lại bảng và xóa trắng các ô
         {
             // 1. Kiểm tra dữ liệu nhập
             if (string.IsNullOrWhiteSpace(txtMaLoai.Text))
@@ -222,7 +224,7 @@ namespace Chung.Properties
 
             txtMaLoai.Enabled = false;   // khóa mã khi đang xem/sửa
         }
-        private void LamMoi()
+        private void LamMoi()//Xóa chữ tìm kiếm, tải lại đầy đủ danh sách và đưa form về trạng thái nhập mới.
         {
             txtMaLoai.Clear();
             txtTenLoai.Clear();
@@ -293,7 +295,7 @@ namespace Chung.Properties
             }
         }
 
-        private void txtTimKiem_TextChanged(object sender, EventArgs e)
+        private void txtTimKiem_TextChanged(object sender, EventArgs e)//sự kiện TextChanged kết hợp với câu lệnh LIKE trong SQL,Để tìm kiếm gần đúng theo từ khóa.
         {
             LoadLoaiPhong(txtTimKiem.Text.Trim());
         }

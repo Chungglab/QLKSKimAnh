@@ -13,7 +13,7 @@ namespace Chung
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmLoaiPhong());
+            Application.Run(new frmDangNhap());
         }
     }
 }

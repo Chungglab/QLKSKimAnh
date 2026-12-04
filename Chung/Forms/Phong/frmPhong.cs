@@ -14,14 +14,14 @@ namespace Chung.Forms.Phong
 {
     public partial class frmPhong : Form
     {
-        private string connectionString =
+        private string connectionString =//Kết nối cơ sở dữ liệu
         ConfigurationManager.ConnectionStrings["QLKS"].ConnectionString;
         private const string GoiYTimKiem = "⌕ Nhập mã hoặc tên loại phòng...";
         public frmPhong()
         {
             InitializeComponent();
         }
-        private void LoadTinhTrang()
+        private void LoadTinhTrang()//	Tạo danh sách tình trạng phòng
         {
             DataTable dt = new DataTable();
             dt.Columns.Add("Ma", typeof(string));
@@ -36,7 +36,7 @@ namespace Chung.Forms.Phong
             cboTinhTrang.ValueMember = "Ma";
             cboTinhTrang.DataSource = dt;
         }
-        private void LoadLoaiPhong()
+        private void LoadLoaiPhong()//	Tải danh sách loại phòng vào ComboBox
         {
             try
             {
@@ -63,7 +63,7 @@ namespace Chung.Forms.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LoadPhong(string tuKhoa = "")
+        private void LoadPhong(string tuKhoa = "")//Tải danh sách phòng lên bảng
         {
             try
             {
@@ -129,7 +129,7 @@ namespace Chung.Forms.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LamMoi()
+        private void LamMoi()//Đưa các ô nhập về trạng thái ban đầu
         {
             txtMaPhong.Clear();
             txtTenPhong.Clear();
@@ -163,7 +163,7 @@ namespace Chung.Forms.Phong
             txtGia.Text = gia.ToString("N0") + " VNĐ";
             txtSucChua.Text = dong["SoNguoiToiDa"].ToString() + " người";
         }
-        private void frmPhong_Load(object sender, EventArgs e)
+        private void frmPhong_Load(object sender, EventArgs e)//Khi mở Form – frmPhong_Load()
         {
             LoadLoaiPhong();
             LoadTinhTrang();
