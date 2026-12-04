@@ -75,7 +75,6 @@
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(978, 114);
             this.pnlHeader.TabIndex = 1;
-            this.pnlHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHeader_Paint);
             // 
             // lblPhu
             // 
@@ -111,16 +110,16 @@
             this.grpThongTin.TabIndex = 2;
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông tin loại phòng";
-            this.grpThongTin.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // btnThem
             // 
-            this.btnThem.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnThem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.btnThem.ForeColor = System.Drawing.Color.Lime;
-            this.btnThem.Location = new System.Drawing.Point(22, 266);
+            this.btnThem.BackColor = System.Drawing.Color.White;
+            this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThem.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(167)))), ((int)(((byte)(69)))));
+            this.btnThem.Location = new System.Drawing.Point(22, 268);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(81, 36);
+            this.btnThem.Size = new System.Drawing.Size(87, 42);
             this.btnThem.TabIndex = 3;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
@@ -128,38 +127,44 @@
             // 
             // btnSua
             // 
-            this.btnSua.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.btnSua.ForeColor = System.Drawing.Color.SkyBlue;
-            this.btnSua.Location = new System.Drawing.Point(125, 268);
+            this.btnSua.BackColor = System.Drawing.Color.White;
+            this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSua.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSua.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(115)))), ((int)(((byte)(210)))));
+            this.btnSua.Location = new System.Drawing.Point(129, 269);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(75, 34);
+            this.btnSua.Size = new System.Drawing.Size(82, 40);
             this.btnSua.TabIndex = 4;
             this.btnSua.Text = "Sửa";
-            this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.UseVisualStyleBackColor = false;
             this.btnSua.Click += new System.EventHandler(this.button2_Click);
             // 
             // btnXoa
             // 
-            this.btnXoa.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.btnXoa.ForeColor = System.Drawing.Color.Red;
-            this.btnXoa.Location = new System.Drawing.Point(221, 268);
+            this.btnXoa.BackColor = System.Drawing.Color.White;
+            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnXoa.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(70)))), ((int)(((byte)(60)))));
+            this.btnXoa.Location = new System.Drawing.Point(235, 270);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(75, 34);
+            this.btnXoa.Size = new System.Drawing.Size(91, 40);
             this.btnXoa.TabIndex = 5;
             this.btnXoa.Text = "Xóa";
-            this.btnXoa.UseVisualStyleBackColor = true;
+            this.btnXoa.UseVisualStyleBackColor = false;
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // btnLamMoi
             // 
-            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLamMoi.ForeColor = System.Drawing.Color.Gray;
-            this.btnLamMoi.Location = new System.Drawing.Point(315, 268);
+            this.btnLamMoi.BackColor = System.Drawing.Color.White;
+            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLamMoi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
+            this.btnLamMoi.Location = new System.Drawing.Point(356, 268);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(101, 34);
+            this.btnLamMoi.Size = new System.Drawing.Size(123, 40);
             this.btnLamMoi.TabIndex = 6;
             this.btnLamMoi.Text = "Làm mới";
-            this.btnLamMoi.UseVisualStyleBackColor = true;
+            this.btnLamMoi.UseVisualStyleBackColor = false;
             this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // txtMoTa
@@ -171,7 +176,6 @@
             this.txtMoTa.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtMoTa.Size = new System.Drawing.Size(914, 40);
             this.txtMoTa.TabIndex = 9;
-            this.txtMoTa.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
             // 
             // txtDonGia
             // 
@@ -186,7 +190,6 @@
             this.txtSoNguoi.Name = "txtSoNguoi";
             this.txtSoNguoi.Size = new System.Drawing.Size(434, 45);
             this.txtSoNguoi.TabIndex = 7;
-            this.txtSoNguoi.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // txtTenLoai
             // 
@@ -195,7 +198,6 @@
             this.txtTenLoai.Name = "txtTenLoai";
             this.txtTenLoai.Size = new System.Drawing.Size(436, 45);
             this.txtTenLoai.TabIndex = 6;
-            this.txtTenLoai.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // txtMaLoai
             // 
@@ -204,7 +206,6 @@
             this.txtMaLoai.Name = "txtMaLoai";
             this.txtMaLoai.Size = new System.Drawing.Size(440, 45);
             this.txtMaLoai.TabIndex = 5;
-            this.txtMaLoai.TextChanged += new System.EventHandler(this.txtMaLoai_TextChanged);
             // 
             // lblMoTa
             // 
@@ -215,7 +216,6 @@
             this.lblMoTa.Size = new System.Drawing.Size(66, 28);
             this.lblMoTa.TabIndex = 4;
             this.lblMoTa.Text = "Mô tả";
-            this.lblMoTa.Click += new System.EventHandler(this.txtMoTa_Click);
             // 
             // lblSoNguoi
             // 
@@ -236,7 +236,6 @@
             this.lblDonGia.Size = new System.Drawing.Size(168, 28);
             this.lblDonGia.TabIndex = 2;
             this.lblDonGia.Text = "Giá phòng / đêm";
-            this.lblDonGia.Click += new System.EventHandler(this.lblDonGia_Click);
             // 
             // lblTenLoai
             // 
@@ -259,7 +258,6 @@
             this.lblMaLoai.Size = new System.Drawing.Size(146, 28);
             this.lblMaLoai.TabIndex = 0;
             this.lblMaLoai.Text = "Mã loại phòng";
-            this.lblMaLoai.Click += new System.EventHandler(this.lblMaLoai_Click);
             // 
             // dgvLoaiPhong
             // 
@@ -281,7 +279,6 @@
             this.dgvLoaiPhong.Size = new System.Drawing.Size(942, 206);
             this.dgvLoaiPhong.TabIndex = 4;
             this.dgvLoaiPhong.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLoaiPhong_CellClick);
-            this.dgvLoaiPhong.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLoaiPhong_CellContentClick);
             // 
             // txtTimKiem
             // 

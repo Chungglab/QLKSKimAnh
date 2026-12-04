@@ -37,7 +37,7 @@ namespace Chung
         {
             // Chỉ lấy các phòng có TinhTrang = 'Trong'
             string sql = @"SELECT p.MaPhong, 
-                                  p.TenPhong + ' (' + lp.TenLoaiPhong + ' - ' + FORMAT(lp.DonGia, 'N0') + ' đ)' AS HienThi
+                                  CONCAT(ISNULL(p.TenPhong, p.MaPhong), N' (', lp.TenLoaiPhong, N' - ', FORMAT(lp.DonGia, 'N0'), N' đ)') AS HienThi
                            FROM PHONG p
                            JOIN LOAI_PHONG lp ON p.MaLoaiPhong = lp.MaLoaiPhong
                            WHERE p.TinhTrang = 'Trong'

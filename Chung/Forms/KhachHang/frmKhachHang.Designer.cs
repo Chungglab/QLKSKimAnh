@@ -331,6 +331,7 @@
             this.dgvKhachHang.Size = new System.Drawing.Size(912, 252);
             this.dgvKhachHang.TabIndex = 4;
             this.dgvKhachHang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKhachHang_CellClick);
+            this.dgvKhachHang.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKhachHang_CellContentClick);
             // 
             // panel1
             // 

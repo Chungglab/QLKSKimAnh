@@ -1,7 +1,8 @@
-using System;
-using System.Windows.Forms;
 using Chung.Forms;
 using Chung.Forms.Phong;
+using Chung.Properties;
+using System;
+using System.Windows.Forms;
 
 namespace Chung
 {

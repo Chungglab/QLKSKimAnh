@@ -173,10 +173,10 @@ namespace Chung
                         cmd1.ExecuteNonQuery();
                     }
 
-                    // 2. Nếu nhận từ phiếu đặt -> cập nhật PHIEUDAT.TrangThai = 'DaNhan'
+                    // 2. Nếu nhận từ phiếu đặt -> cập nhật PHIEUDAT.TrangThai = 'DaDat'
                     if (rdoTheoPhieuDat.Checked)
                     {
-                        string sqlUpdatePD = "UPDATE PHIEUDAT SET TrangThai = 'DaNhan' WHERE MaPhieuDat = @MaPhieuDat";
+                        string sqlUpdatePD = "UPDATE PHIEUDAT SET TrangThai = 'DaDat' WHERE MaPhieuDat = @MaPhieuDat";
                         using (SqlCommand cmd2 = new SqlCommand(sqlUpdatePD, conn, tran))
                         {
                             cmd2.Parameters.AddWithValue("@MaPhieuDat", maPhieuDat);

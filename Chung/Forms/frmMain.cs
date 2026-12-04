@@ -21,44 +21,54 @@ namespace Chung.Forms
 
          private void đặtPhòngToolStripMenuItem2_Click(object sender, EventArgs e)
         {
-            new frmDatPhong().ShowDialog();
+            new frmDatPhong().Show();
         }
 
         private void đăngXuấtToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Hide();
-            new frmDangNhap().ShowDialog();
+            new frmDangNhap().Show();
             this.Close();
         }
 
         private void đặtPhòngToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            new frmPhong().ShowDialog();
+            new frmPhong().Show();
         }
 
         private void loạiPhòngToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            new frmLoaiPhong().ShowDialog();
+            new frmLoaiPhong().Show();
         }
 
         private void nhậnPhòngToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            new frmNhanPhong().ShowDialog();
+            new frmNhanPhong().Show();
         }
 
         private void trảPhòngToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            new frmTraPhong().ShowDialog();
+            new frmTraPhong().Show();
         }
 
         private void kháchHàngToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            new frmKhachHang().ShowDialog();
+            new frmKhachHang().Show();
         }
 
         private void sửDụngDịchVụToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            new frmSuDungDichVu().ShowDialog();
+            new frmSuDungDichVu().Show();
+        }
+
+        private void dịchVụToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            new frmDichVu().Show();
+        }
+
+        private void frmMain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

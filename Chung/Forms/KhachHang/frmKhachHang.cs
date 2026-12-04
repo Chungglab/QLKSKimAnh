@@ -201,5 +201,10 @@ namespace Chung
                 txtDiaChi.Text = row.Cells["DiaChi"].Value?.ToString();
             }
         }
+
+        private void dgvKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
