@@ -81,7 +81,9 @@
             // btnLamMoi
             // 
             this.btnLamMoi.BackColor = System.Drawing.Color.White;
-            this.btnLamMoi.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnLamMoi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
             this.btnLamMoi.Location = new System.Drawing.Point(808, 170);
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(84, 41);
@@ -91,8 +93,10 @@
             // 
             // btnNhanPhong
             // 
-            this.btnNhanPhong.BackColor = System.Drawing.Color.Lime;
-            this.btnNhanPhong.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNhanPhong.BackColor = System.Drawing.Color.White;
+            this.btnNhanPhong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNhanPhong.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnNhanPhong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(167)))), ((int)(((byte)(69)))));
             this.btnNhanPhong.Location = new System.Drawing.Point(594, 170);
             this.btnNhanPhong.Name = "btnNhanPhong";
             this.btnNhanPhong.Size = new System.Drawing.Size(181, 41);

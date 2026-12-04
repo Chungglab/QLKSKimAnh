@@ -194,7 +194,10 @@
             // 
             // btnDatPhong
             // 
-            this.btnDatPhong.BackColor = System.Drawing.Color.Lime;
+            this.btnDatPhong.BackColor = System.Drawing.Color.White;
+            this.btnDatPhong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDatPhong.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnDatPhong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(167)))), ((int)(((byte)(69)))));
             this.btnDatPhong.Location = new System.Drawing.Point(63, 562);
             this.btnDatPhong.Name = "btnDatPhong";
             this.btnDatPhong.Size = new System.Drawing.Size(101, 43);
@@ -205,7 +208,10 @@
             // 
             // btnHuyDat
             // 
-            this.btnHuyDat.BackColor = System.Drawing.Color.Red;
+            this.btnHuyDat.BackColor = System.Drawing.Color.White;
+            this.btnHuyDat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHuyDat.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnHuyDat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(70)))), ((int)(((byte)(60)))));
             this.btnHuyDat.Location = new System.Drawing.Point(205, 562);
             this.btnHuyDat.Name = "btnHuyDat";
             this.btnHuyDat.Size = new System.Drawing.Size(92, 43);
@@ -217,6 +223,9 @@
             // btnLamMoi
             // 
             this.btnLamMoi.BackColor = System.Drawing.Color.White;
+            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnLamMoi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
             this.btnLamMoi.Location = new System.Drawing.Point(337, 562);
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(89, 43);
