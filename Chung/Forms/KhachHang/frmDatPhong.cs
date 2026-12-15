@@ -202,6 +202,79 @@ namespace Chung
             LoadComboBoxKhachHang();
             LoadComboBoxPhongTrong();
             LoadDanhSachPhieuDat();
+            txtTimCCCD.Clear();
+        }
+
+        private void cboKhachHang_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnTimCCCD_Click(object sender, EventArgs e)
+        {
+            string cccd = txtTimCCCD.Text.Trim();
+            if (string.IsNullOrWhiteSpace(cccd))
+            {
+                MessageBox.Show("Vui lòng nhập số CCCD cần tìm!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTimCCCD.Focus();
+                return;
+            }
+
+            // Truy vấn kiểm tra khách hàng theo CCCD
+            string sql = "SELECT MaKH, HoTen FROM KHACHHANG WHERE CCCD = @CCCD";
+            SqlParameter[] param = {
+        new SqlParameter("@CCCD", cccd)
+    };
+            DataTable dt = DataProvider.ExecuteQuery(sql, param);
+
+            if (dt.Rows.Count > 0)
+            {
+                // Trường hợp 1: Đã có thông tin -> Tự động chọn khách hàng trên ComboBox
+                int maKH = Convert.ToInt32(dt.Rows[0]["MaKH"]);
+                string hoTen = dt.Rows[0]["HoTen"].ToString();
+
+                cboKhachHang.SelectedValue = maKH;
+                MessageBox.Show($"Đã tìm thấy khách hàng: {hoTen}", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                // Trường hợp 2: Chưa có -> Hỏi và mở Form Khách hàng để đăng ký
+                DialogResult rs = MessageBox.Show(
+                    $"Chưa có thông tin khách hàng với CCCD '{cccd}'.\nBạn có muốn chuyển sang Form Khách hàng để đăng ký mới không?",
+                    "Khách hàng chưa tồn tại",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (rs == DialogResult.Yes)
+                {
+                    frmKhachHang f = new frmKhachHang(cccd);
+                    f.ShowDialog();
+
+                    LoadComboBoxKhachHang();
+
+                    // Tạo mới SqlParameter thay vì dùng lại mảng param cũ
+                    SqlParameter[] paramMoi = {
+                        new SqlParameter("@CCCD", cccd)
+                    };
+                    DataTable dtSauKhiThem = DataProvider.ExecuteQuery(sql, paramMoi);
+                    if (dtSauKhiThem.Rows.Count > 0)
+                    {
+                        cboKhachHang.SelectedValue = Convert.ToInt32(dtSauKhiThem.Rows[0]["MaKH"]);
+                    }
+                }
+            }
         }
     }
 }
