@@ -405,5 +405,10 @@ namespace Chung.Forms.Phong
                 btnTimKiem.PerformClick();   // giống như bấm nút Tìm kiếm
             }
         }
+
+        private void grpThongTin_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

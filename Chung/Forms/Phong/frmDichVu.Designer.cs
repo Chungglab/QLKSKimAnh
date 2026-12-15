@@ -108,6 +108,7 @@
             this.grpThongTin.TabIndex = 4;
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông tin dịch vụ";
+            this.grpThongTin.Enter += new System.EventHandler(this.grpThongTin_Enter);
             // 
             // cboDonViTinh
             // 

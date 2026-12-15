@@ -55,45 +55,50 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(35, 20);
+            this.label2.Location = new System.Drawing.Point(52, 31);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(81, 13);
+            this.label2.Size = new System.Drawing.Size(116, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "Tên đăng nhập";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(35, 51);
+            this.label3.Location = new System.Drawing.Point(52, 78);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(52, 13);
+            this.label3.Size = new System.Drawing.Size(75, 20);
             this.label3.TabIndex = 2;
             this.label3.Text = "Mật khẩu";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(36, 77);
+            this.label4.Location = new System.Drawing.Point(54, 118);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(93, 13);
+            this.label4.Size = new System.Drawing.Size(136, 20);
             this.label4.TabIndex = 3;
             this.label4.Text = "Nhập lại mật khẩu";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(35, 16);
+            this.label5.Location = new System.Drawing.Point(52, 25);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(39, 13);
+            this.label5.Size = new System.Drawing.Size(57, 20);
             this.label5.TabIndex = 4;
             this.label5.Text = "Họ tên";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(36, 41);
+            this.label6.Location = new System.Drawing.Point(54, 63);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(47, 13);
+            this.label6.Size = new System.Drawing.Size(67, 20);
             this.label6.TabIndex = 5;
             this.label6.Text = "Giới tính";
             // 
@@ -101,9 +106,10 @@
             // 
             this.rdoNam.AutoSize = true;
             this.rdoNam.Checked = true;
-            this.rdoNam.Location = new System.Drawing.Point(154, 41);
+            this.rdoNam.Location = new System.Drawing.Point(231, 63);
+            this.rdoNam.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.rdoNam.Name = "rdoNam";
-            this.rdoNam.Size = new System.Drawing.Size(47, 17);
+            this.rdoNam.Size = new System.Drawing.Size(67, 24);
             this.rdoNam.TabIndex = 6;
             this.rdoNam.TabStop = true;
             this.rdoNam.Text = "Nam";
@@ -112,9 +118,10 @@
             // rdoNu
             // 
             this.rdoNu.AutoSize = true;
-            this.rdoNu.Location = new System.Drawing.Point(215, 41);
+            this.rdoNu.Location = new System.Drawing.Point(322, 63);
+            this.rdoNu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.rdoNu.Name = "rdoNu";
-            this.rdoNu.Size = new System.Drawing.Size(39, 17);
+            this.rdoNu.Size = new System.Drawing.Size(54, 24);
             this.rdoNu.TabIndex = 7;
             this.rdoNu.TabStop = true;
             this.rdoNu.Text = "Nữ";
@@ -123,47 +130,53 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(37, 70);
+            this.label7.Location = new System.Drawing.Point(56, 108);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(37, 13);
+            this.label7.Size = new System.Drawing.Size(55, 20);
             this.label7.TabIndex = 8;
             this.label7.Text = "Vai trò";
             // 
             // txtTenDangNhap
             // 
-            this.txtTenDangNhap.Location = new System.Drawing.Point(154, 17);
+            this.txtTenDangNhap.Location = new System.Drawing.Point(231, 26);
+            this.txtTenDangNhap.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
-            this.txtTenDangNhap.Size = new System.Drawing.Size(100, 20);
+            this.txtTenDangNhap.Size = new System.Drawing.Size(148, 26);
             this.txtTenDangNhap.TabIndex = 9;
             // 
             // txtMatKhau
             // 
-            this.txtMatKhau.Location = new System.Drawing.Point(154, 50);
+            this.txtMatKhau.Location = new System.Drawing.Point(231, 77);
+            this.txtMatKhau.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.Size = new System.Drawing.Size(100, 20);
+            this.txtMatKhau.Size = new System.Drawing.Size(148, 26);
             this.txtMatKhau.TabIndex = 10;
             this.txtMatKhau.UseSystemPasswordChar = true;
             // 
             // txtNhapLai
             // 
-            this.txtNhapLai.Location = new System.Drawing.Point(155, 81);
+            this.txtNhapLai.Location = new System.Drawing.Point(232, 125);
+            this.txtNhapLai.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtNhapLai.Name = "txtNhapLai";
-            this.txtNhapLai.Size = new System.Drawing.Size(100, 20);
+            this.txtNhapLai.Size = new System.Drawing.Size(148, 26);
             this.txtNhapLai.TabIndex = 11;
             this.txtNhapLai.UseSystemPasswordChar = true;
             // 
             // txtHoTen
             // 
-            this.txtHoTen.Location = new System.Drawing.Point(154, 11);
+            this.txtHoTen.Location = new System.Drawing.Point(231, 17);
+            this.txtHoTen.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.Size = new System.Drawing.Size(100, 20);
+            this.txtHoTen.Size = new System.Drawing.Size(148, 26);
             this.txtHoTen.TabIndex = 12;
             // 
             // btnDangKy
             // 
-            this.btnDangKy.Location = new System.Drawing.Point(320, 266);
+            this.btnDangKy.Location = new System.Drawing.Point(480, 409);
+            this.btnDangKy.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnDangKy.Name = "btnDangKy";
-            this.btnDangKy.Size = new System.Drawing.Size(75, 23);
+            this.btnDangKy.Size = new System.Drawing.Size(112, 35);
             this.btnDangKy.TabIndex = 14;
             this.btnDangKy.Text = "Đăng kí";
             this.btnDangKy.UseVisualStyleBackColor = true;
@@ -172,9 +185,10 @@
             // btnHuy
             // 
             this.btnHuy.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnHuy.Location = new System.Drawing.Point(412, 266);
+            this.btnHuy.Location = new System.Drawing.Point(618, 409);
+            this.btnHuy.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnHuy.Name = "btnHuy";
-            this.btnHuy.Size = new System.Drawing.Size(75, 23);
+            this.btnHuy.Size = new System.Drawing.Size(112, 35);
             this.btnHuy.TabIndex = 15;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = true;
@@ -183,6 +197,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.groupBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.groupBox1.Controls.Add(this.txtTenDangNhap);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label3);
@@ -190,15 +205,18 @@
             this.groupBox1.Controls.Add(this.txtMatKhau);
             this.groupBox1.Controls.Add(this.txtNhapLai);
             this.groupBox1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.groupBox1.Location = new System.Drawing.Point(28, 20);
+            this.groupBox1.Location = new System.Drawing.Point(42, 31);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(429, 109);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBox1.Size = new System.Drawing.Size(644, 168);
             this.groupBox1.TabIndex = 16;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin đăng nhập";
             // 
             // groupBox2
             // 
+            this.groupBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.groupBox2.Controls.Add(this.lblVaiTro);
             this.groupBox2.Controls.Add(this.rdoNam);
             this.groupBox2.Controls.Add(this.label5);
@@ -206,9 +224,11 @@
             this.groupBox2.Controls.Add(this.rdoNu);
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.txtHoTen);
-            this.groupBox2.Location = new System.Drawing.Point(28, 135);
+            this.groupBox2.Location = new System.Drawing.Point(42, 208);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(429, 125);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBox2.Size = new System.Drawing.Size(644, 192);
             this.groupBox2.TabIndex = 17;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Thông tin cá nhân";
@@ -217,9 +237,10 @@
             // 
             this.lblVaiTro.AutoSize = true;
             this.lblVaiTro.ForeColor = System.Drawing.SystemColors.AppWorkspace;
-            this.lblVaiTro.Location = new System.Drawing.Point(94, 70);
+            this.lblVaiTro.Location = new System.Drawing.Point(141, 108);
+            this.lblVaiTro.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVaiTro.Name = "lblVaiTro";
-            this.lblVaiTro.Size = new System.Drawing.Size(207, 13);
+            this.lblVaiTro.Size = new System.Drawing.Size(303, 20);
             this.lblVaiTro.TabIndex = 13;
             this.lblVaiTro.Text = "NhanVien (mặc định, Admin mới đổi được)";
             this.lblVaiTro.Click += new System.EventHandler(this.lblVaiTro_Click);
@@ -231,15 +252,17 @@
             // frmDangKy
             // 
             this.AcceptButton = this.btnDangKy;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.CancelButton = this.btnHuy;
-            this.ClientSize = new System.Drawing.Size(560, 311);
+            this.ClientSize = new System.Drawing.Size(840, 478);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnHuy);
             this.Controls.Add(this.btnDangKy);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDangKy";

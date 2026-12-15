@@ -17,9 +17,20 @@ namespace Chung
         {
             InitializeComponent();
         }
+        private string cccdCanDangKy = "";
         private void frmKhachHang_Load(object sender, EventArgs e)
         {
             LoadDanhSachKhachHang();
+            if (!string.IsNullOrEmpty(cccdCanDangKy))
+            {
+                txtCCCD.Text = cccdCanDangKy;
+                txtHoTen.Focus();
+            }
+        }
+        // Hàm khởi tạo nhận sẵn số CCCD từ Form Đặt phòng truyền sang
+        public frmKhachHang(string cccd) : this()
+        {
+            cccdCanDangKy = cccd;
         }
         private void LoadDanhSachKhachHang(string tuKhoa = "")
         {
@@ -203,6 +214,16 @@ namespace Chung
         }
 
         private void dgvKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void txtTimKiem_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtMaKH_TextChanged(object sender, EventArgs e)
         {
 
         }
