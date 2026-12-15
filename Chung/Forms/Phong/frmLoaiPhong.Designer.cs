@@ -204,6 +204,7 @@
             this.txtMaLoai.Location = new System.Drawing.Point(11, 76);
             this.txtMaLoai.MaxLength = 10;
             this.txtMaLoai.Name = "txtMaLoai";
+            this.txtMaLoai.ReadOnly = true;
             this.txtMaLoai.Size = new System.Drawing.Size(440, 45);
             this.txtMaLoai.TabIndex = 5;
             // 

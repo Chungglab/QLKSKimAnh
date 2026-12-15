@@ -129,19 +129,45 @@ namespace Chung.Forms.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LamMoi()//Đưa các ô nhập về trạng thái ban đầu
+        private string TaoMaMoi()   // Tạo mã phòng mới theo tầng
         {
-            txtMaPhong.Clear();
+            try
+            {
+                int tang = (int)nudTang.Value;
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand(
+                        @"SELECT ISNULL(MAX(CAST(RIGHT(MaPhong, 2) AS INT)), 0)
+                  FROM PHONG
+                  WHERE MaPhong LIKE @mau", conn);
+                    cmd.Parameters.AddWithValue("@mau", "P" + tang + "[0-9][0-9]");
+
+                    int soMoi = Convert.ToInt32(cmd.ExecuteScalar()) + 1;
+                    return "P" + tang + soMoi.ToString("00");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tạo mã tự động: " + ex.Message, "Thông báo lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return "";
+            }
+        }
+        private void LamMoi()
+        {
             txtTenPhong.Clear();
             txtGhiChu.Clear();
 
             if (cboLoaiPhong.Items.Count > 0) cboLoaiPhong.SelectedIndex = 0;
             if (cboTinhTrang.Items.Count > 0) cboTinhTrang.SelectedIndex = 0;
-            nudTang.Value = nudTang.Minimum;
 
-            txtMaPhong.Enabled = true;      // mở khóa để nhập mã phòng mới
-            dgvPhong.ClearSelection();      // bỏ tô xanh dòng đang chọn
-            txtMaPhong.Focus();
+            txtMaPhong.Enabled = true;
+            nudTang.Value = nudTang.Minimum;
+            txtMaPhong.Text = TaoMaMoi();
+            dgvPhong.ClearSelection();
+            txtTenPhong.Focus();
         }
         private string LayTuKhoa()
         {
@@ -264,7 +290,7 @@ namespace Chung.Forms.Phong
             }
         }
 
-        private void txtTimKiem_Leave(object sender, EventArgs e)
+        private void txtTimKiem_Leave(object sender, EventArgs e)//Hiển thị lại chữ gợi ý nếu rời ô mà chưa nhập gì
         {
             // Rời khỏi ô mà còn trống thì hiện lại chữ gợi ý
             if (string.IsNullOrWhiteSpace(txtTimKiem.Text))
@@ -274,7 +300,7 @@ namespace Chung.Forms.Phong
             }
         }
 
-        private void txtTimKiem_Enter(object sender, EventArgs e)
+        private void txtTimKiem_Enter(object sender, EventArgs e)//Xóa chữ gợi ý khi ô tìm kiếm nhận
         {
             // Bấm vào ô thì xóa chữ gợi ý
             if (txtTimKiem.Text == GoiYTimKiem)
@@ -293,6 +319,7 @@ namespace Chung.Forms.Phong
         {
             if (e.RowIndex < 0) return;   // bấm vào dòng tiêu đề thì bỏ qua
 
+            txtMaPhong.Enabled = false;   // khóa TRƯỚC khi gán các ô khác (dòng mới thêm)
             DataGridViewRow row = dgvPhong.Rows[e.RowIndex];
 
             txtMaPhong.Text = row.Cells["MaPhong"].Value.ToString();
@@ -463,7 +490,7 @@ namespace Chung.Forms.Phong
             }
         }
 
-        private void btnTimKiem_Click(object sender, EventArgs e)
+        private void btnTimKiem_Click(object sender, EventArgs e)//Thực hiện tìm kiếm dữ liệu
         {
             string tuKhoa = LayTuKhoa();
             LoadPhong(tuKhoa);
@@ -479,13 +506,19 @@ namespace Chung.Forms.Phong
             }
         }
 
-        private void txtTimKiem_KeyDown(object sender, KeyEventArgs e)
+        private void txtTimKiem_KeyDown(object sender, KeyEventArgs e)//Hỗ trợ tìm kiếm bằng phím Enter
         {
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;   // chặn tiếng "ding" của Windows
                 btnTimKiem.PerformClick();   // giống như bấm nút Tìm kiếm
             }
+        }
+
+        private void nudTang_ValueChanged(object sender, EventArgs e)
+        {
+            if (txtMaPhong.Enabled)           // chỉ khi đang ở chế độ thêm mới
+                txtMaPhong.Text = TaoMaMoi();
         }
     }
 }

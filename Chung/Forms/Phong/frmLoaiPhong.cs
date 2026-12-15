@@ -34,7 +34,7 @@ namespace Chung.Properties
                 using (SqlConnection conn = new SqlConnection(connectionString))//Hàm tải dữ liệu và kết nối SQL
                 {
                     string sql = @"
-                SELECT MaLoaiPhong,//Truy vấn dữ liệu
+                SELECT MaLoaiPhong,
                        TenLoaiPhong,
                        DonGia,
                        SoNguoiToiDa,
@@ -63,6 +63,28 @@ namespace Chung.Properties
             {
                 MessageBox.Show("Lỗi tải dữ liệu loại phòng: " + ex.Message,
                     "Thông báo lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private string TaoMaMoi()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand(
+                        @"SELECT ISNULL(MAX(CAST(SUBSTRING(MaLoaiPhong, 3, 10) AS INT)), 0)
+                   FROM LOAI_PHONG
+                   WHERE MaLoaiPhong LIKE 'LP[0-9][0-9]%'", conn);
+                    int soMoi = Convert.ToInt32(cmd.ExecuteScalar()) + 1;
+                    return "LP" + soMoi.ToString("00");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tạo mã tự động: " + ex.Message, "Thông báo lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return "";
             }
         }
 
@@ -224,9 +246,9 @@ namespace Chung.Properties
 
             txtMaLoai.Enabled = false;   // khóa mã khi đang xem/sửa
         }
-        private void LamMoi()//Xóa chữ tìm kiếm, tải lại đầy đủ danh sách và đưa form về trạng thái nhập mới.
+        private void LamMoi()
         {
-            txtMaLoai.Clear();
+            txtMaLoai.Text = TaoMaMoi();
             txtTenLoai.Clear();
             txtDonGia.Clear();
             txtSoNguoi.Clear();
@@ -234,7 +256,7 @@ namespace Chung.Properties
 
             txtMaLoai.Enabled = true;
             dgvLoaiPhong.ClearSelection();
-            txtMaLoai.Focus();
+            txtTenLoai.Focus();
         }
         private void btnLamMoi_Click(object sender, EventArgs e)
         {

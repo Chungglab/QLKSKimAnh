@@ -62,6 +62,28 @@ namespace Chung.Forms.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private string TaoMaMoi()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand(
+                        @"SELECT ISNULL(MAX(CAST(SUBSTRING(MaDV, 3, 10) AS INT)), 0)
+                  FROM DICHVU
+                  WHERE MaDV LIKE 'DV[0-9][0-9]%'", conn);
+                    int soMoi = Convert.ToInt32(cmd.ExecuteScalar()) + 1;
+                    return "DV" + soMoi.ToString("00");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tạo mã tự động: " + ex.Message, "Thông báo lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return "";
+            }
+        }
         private void LoadDonViTinh()
         {
             try
@@ -92,15 +114,15 @@ namespace Chung.Forms.Phong
         }
         private void LamMoi()
         {
-            txtMaDV.Clear();
+            txtMaDV.Text = TaoMaMoi();
             txtTenDV.Clear();
             txtDonGia.Clear();
-            cboDonViTinh.SelectedIndex = -1;   // bỏ chọn
-            cboDonViTinh.Text = "";            // xóa chữ đã gõ tay (nếu có)
+            cboDonViTinh.SelectedIndex = -1;
+            cboDonViTinh.Text = "";
 
-            txtMaDV.Enabled = true;            // mở khóa để nhập mã dịch vụ mới
-            dgvDichVu.ClearSelection();        // bỏ tô xanh dòng đang chọn
-            txtMaDV.Focus();
+            txtMaDV.Enabled = true;
+            dgvDichVu.ClearSelection();
+            txtTenDV.Focus();
         }
         private string LayTuKhoa()
         {
