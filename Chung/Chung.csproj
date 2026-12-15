@@ -160,6 +160,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -174,6 +175,14 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Resources\3850508c-ed7c-4397-8a7a-5392e8b1ef19.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3850508c-ed7c-4397-8a7a-5392e8b1ef191.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3850508c-ed7c-4397-8a7a-5392e8b1ef192.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

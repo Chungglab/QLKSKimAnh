@@ -137,7 +137,6 @@
             this.cboKhachHang.Name = "cboKhachHang";
             this.cboKhachHang.Size = new System.Drawing.Size(281, 28);
             this.cboKhachHang.TabIndex = 6;
-            this.cboKhachHang.SelectedIndexChanged += new System.EventHandler(this.cboKhachHang_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -293,7 +292,6 @@
             this.txtTimCCCD.Name = "txtTimCCCD";
             this.txtTimCCCD.Size = new System.Drawing.Size(281, 30);
             this.txtTimCCCD.TabIndex = 12;
-            this.txtTimCCCD.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // label7
             // 
@@ -304,7 +302,6 @@
             this.label7.Size = new System.Drawing.Size(79, 20);
             this.label7.TabIndex = 13;
             this.label7.Text = "Tìm kiếm: ";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // btnTimCCCD
             // 

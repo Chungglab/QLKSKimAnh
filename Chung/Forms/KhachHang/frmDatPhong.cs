@@ -205,21 +205,6 @@ namespace Chung
             txtTimCCCD.Clear();
         }
 
-        private void cboKhachHang_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label7_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnTimCCCD_Click(object sender, EventArgs e)
         {
             string cccd = txtTimCCCD.Text.Trim();
